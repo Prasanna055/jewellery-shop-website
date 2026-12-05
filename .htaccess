@@ -1,0 +1,19 @@
+Options -Indexes
+
+<FilesMatch "^(?:\..*|actions\.php|README\.md|.*\.sql|.*\.log)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # The application is entered through index.php only.
+    RewriteRule ^(?:config|includes|actions|pages|database|logs)(?:/|$) - [F,L]
+
+    # Static assets are never routed through PHP. This also covers hosts
+    # (InfinityFree/LiteSpeed) where REQUEST_FILENAME cannot see the file.
+    RewriteCond %{REQUEST_URI} !\.(?:css|js|mjs|map|jpe?g|png|gif|svg|webp|avif|ico|mp4|webm|ogg|woff2?|ttf|otf|eot|pdf)$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

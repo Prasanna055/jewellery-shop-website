@@ -1,0 +1,7 @@
+/config/database.local.php
+/config/mail.local.php
+/config/diagnostic.key
+/logs/
+*.log
+/diagnose.php
+/setup.php

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Aurea — motion layer
+   Small, shared animations; every rule stops under reduced motion.
+   ========================================================================== */
+
+@keyframes au-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+#main { animation: au-page-in .6s ease both; }
+
+.au-text-link { background-image: linear-gradient(currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0 1px; transition: background-size .3s ease; }
+.au-text-link:hover { background-size: 100% 1px; }
+
+.au-button { position: relative; overflow: hidden; }
+.au-button::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .24) 50%, transparent 80%);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-120%);
+  transition: transform .6s ease;
+}
+.au-button:hover::after { transform: translateX(120%); }
+
+.au-product-card .au-product-image img { transition: transform .6s ease; }
+.au-product-card:hover .au-product-image img { transform: scale(1.04); }
+
+/* Product cards arrive one by one — soft zoom and fade-up. */
+html.au-motion .au-product-card {
+  opacity: 0;
+  transform: translateY(30px) scale(.94);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1);
+}
+html.au-motion .au-product-card.is-visible { opacity: 1; transform: none; }
+
+.au-hero-dot,
+.au-stage__dot { transition: background .25s ease, width .25s ease; }
+
+.au-footer-grid a { transition: color .2s ease, transform .2s ease; }
+.au-footer-grid a:hover { transform: translateX(3px); }
+
+[dir="rtl"] .au-footer-grid a:hover { transform: translateX(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  #main { animation: none; }
+  .au-button::after { display: none; }
+  .au-product-card:hover .au-product-image img { transform: none; }
+  .au-footer-grid a:hover { transform: none; }
+  html.au-motion .au-product-card { opacity: 1; transform: none; transition: none; }
+}
